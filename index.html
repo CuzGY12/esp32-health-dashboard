@@ -12,6 +12,7 @@
 <p>❤️ Heart Rate: <span id="hr">--</span> BPM</p>
 <p>🌡 Temperature: <span id="temp">--</span> °C</p>
 <p>🫁 SpO₂: <span id="spo2">--</span> %</p>
+<p> #*# Comunicat: <span id="msg">--</span> %</p>
 
 <script>
   console.log("🚀 Script loaded");
@@ -48,6 +49,7 @@
       document.getElementById("hr").innerText = data.heart_rate ?? "--";
       document.getElementById("temp").innerText = data.temperature ?? "--";
       document.getElementById("spo2").innerText = data.spo2 ?? "--";
+      document.getElementById("msg").innerText = data.message ?? "--";
 
     } catch (e) {
       console.error("❌ JSON parse error", e);
