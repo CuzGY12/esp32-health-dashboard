@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>ESP32 Health Monitor</title>
+  <script src="https://unpkg.com/mqtt/dist/mqtt.min.js"></script>
+</head>
+<body>
+
+<h1>Live Health Data</h1>
+
+<p>❤️ Heart Rate: <span id="hr">--</span> BPM</p>
+<p>🌡 Temperature: <span id="temp">--</span> °C</p>
+<p>🫁 SpO₂: <span id="spo2">--</span> %</p>
+
+<script>
+  console.log("🚀 Script loaded");
+
+  const client = mqtt.connect(
+    "wss://489a680673d74e1b94ba40386ebee908.s1.eu.hivemq.cloud:8884/mqtt",
+    {
+      username: "shgshghfjyt655ju565j56j56u33u35u3u",
+      password: "213141aA",
+      clean: true,
+      reconnectPeriod: 2000
+    }
+  );
+
+  client.on("connect", () => {
+    console.log("✅ Connected to HiveMQ");
+
+    client.subscribe("health/esp32_01/data", (err) => {
+      if (err) {
+        console.error("❌ Subscribe failed", err);
+      } else {
+        console.log("📡 Subscribed to topic");
+      }
+    });
+  });
+
+  client.on("message", (topic, message) => {
+    console.log("📥 Message received on:", topic);
+    console.log("📦 Raw payload:", message.toString());
+
+    try {
+      const data = JSON.parse(message.toString());
+
+      document.getElementById("hr").innerText = data.heart_rate ?? "--";
+      document.getElementById("temp").innerText = data.temperature ?? "--";
+      document.getElementById("spo2").innerText = data.spo2 ?? "--";
+
+    } catch (e) {
+      console.error("❌ JSON parse error", e);
+    }
+  });
+
+  client.on("error", (err) => {
+    console.error("❌ MQTT error:", err);
+  });
+
+  client.on("close", () => {
+    console.warn("⚠️ Connection closed");
+  });
+</script>
+
+</body>
+</html>
